@@ -88,7 +88,8 @@ map2 (`-e SCENE=map2`): `final pos=(4.21, 0.06, -1.12) dist_to_goal=0.79 ... in 
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2022/repos/jianzhuozhuTHU__putn
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/jianzhuozhuTHU__putn.git
+cd jianzhuozhuTHU__putn
 docker build --progress=plain -t osrr/jianzhuozhuthu__putn:demo .
 docker run --rm --name osrr_putn -e ROS_MASTER_URI=http://localhost:11359 osrr/jianzhuozhuthu__putn:demo
 docker run --rm --name osrr_putn -e SCENE=map2 -e ROS_MASTER_URI=http://localhost:11359 osrr/jianzhuozhuthu__putn:demo
