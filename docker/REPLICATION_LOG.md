@@ -4,23 +4,23 @@ year: 2022
 repo: jianzhuozhuTHU__putn
 url: https://github.com/jianzhuozhuTHU/putn
 commit: a12c900
-paper: PUTN: A Plane-fitting based Uneven Terrain Navigation Framework
+paper: "PUTN: A Plane-fitting based Uneven Terrain Navigation Framework"
 languages: C++, Python 2
 ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/launch/demo.launch, docker/demo/run_demo.sh, docker/demo/run_demo.py, docker/demo/entrypoint.sh
 base_image: osrf/ros:melodic-desktop-full-bionic
-gpu_required: no
+gpu_required: "no"
 data: bundled (Gazebo uneven-terrain worlds map1/map2)
-demo: headless Gazebo closed loop: Scout 2.0 + HDL-32 sim, A-LOAM mapping, PF-RRT* global planner, GPR traversability, NMPC local planner + upstream controller driven via pty; goal (5,0) sent, robot must reach it
+demo: "headless Gazebo closed loop: Scout 2.0 + HDL-32 sim, A-LOAM mapping, PF-RRT* global planner, GPR traversability, NMPC local planner + upstream controller driven via pty; goal (5,0) sent, robot must reach it"
 run_command: docker build -t osrr/jianzhuozhuthu__putn:demo . && docker run --rm --name osrr_putn -e ROS_MASTER_URI=http://localhost:11359 osrr/jianzhuozhuthu__putn:demo
 result: success
-result_detail: map1: goal reached (0.92 m) in 35 s, 184 global + 109 sub paths, planner logs "The Robot has achieved the goal!!!"; map2: goal reached (0.79 m) in 24 s
+result_detail: "map1: goal reached (0.92 m) in 35 s, 184 global + 109 sub paths, planner logs \"The Robot has achieved the goal!!!\"; map2: goal reached (0.79 m) in 24 s"
 fixes: added A-LOAM (pinned e51f88c) and casadi 3.5.5 (last Py2 wheel); headless launch (no gzclient/rviz/gnome-terminal); MPLBACKEND=Agg (MPC.py imports pyplot, no python-tk); A-LOAM map resolutions 0.03/0.05 as README advises (defaults too sparse, robot stalls); scripted teleop + goal + 'i' key through a pty for the tty-based controller.py
 image_size: 3.23 GB
 build_minutes: 2
 work_minutes: 65
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
