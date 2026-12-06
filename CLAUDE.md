@@ -53,3 +53,10 @@ docker run --rm --name osrr_putn -e ROS_MASTER_URI=http://localhost:11359 osrr/j
 ```
 
 CPU only (the HDL-32 Gazebo plugin runs with `gpu=false`); no GPU needed.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/jianzhuozhuthu__putn:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/jianzhuozhuthu__putn:demo osrr/jianzhuozhuthu__putn:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
